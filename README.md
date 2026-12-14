@@ -57,11 +57,24 @@ If you use another image component, pass `renderImage` to the standard entry. It
 
 ## Publish
 
+The GitHub Actions workflows run the build and package check on pushes to `main` and pull requests. A `v*` tag publishes the matching `package.json` version to npm using [trusted publishing](https://docs.npmjs.com/trusted-publishers/). The release workflow needs no npm token.
+
+For a **new npm package**, publish `0.1.0` once with an interactive npm login. npm requires the package to exist before a trusted publisher can be configured:
+
 ```sh
-npm install
-npm run build
+npm ci
 npm pack --dry-run
-npm publish --access public
+npm login
+npm publish
 ```
 
-This folder is an independent repository. Add your own Git remote before pushing. Check that the package name is available on npm before publishing.
+Then open the package's **Settings → Trusted publishing** on npmjs.com and add a GitHub Actions publisher with your exact GitHub owner, repository name, and workflow filename `publish.yml`. Enable direct `npm publish` for this publisher. The workflow must be in `.github/workflows/publish.yml` on GitHub. No environment name is used. Complete the first trusted publish within two days of adding this connection, or npm expires it.
+
+For each later release, update the version on `main` and push its tag:
+
+```sh
+npm version patch # or minor / major
+git push origin main --follow-tags
+```
+
+The tag must equal `v` plus the version in `package.json`. The release workflow verifies this before publishing. Check the GitHub Actions run and the new version on npm. For added security after the trusted release succeeds, npm's **Publishing access** can be set to **Require two-factor authentication and disallow tokens**; trusted publishing continues to work.

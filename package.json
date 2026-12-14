@@ -2,8 +2,12 @@
   "name": "starfruit-carousel",
   "version": "0.1.0",
   "description": "A customizable screenshot carousel with an image viewer for React and Next.js",
+  "repository": { "type": "git", "url": "git+https://github.com/sabbaken/starfruit-carousel.git" },
+  "bugs": { "url": "https://github.com/sabbaken/starfruit-carousel/issues" },
+  "homepage": "https://github.com/sabbaken/starfruit-carousel#readme",
   "license": "MIT",
   "type": "module",
+  "publishConfig": { "access": "public" },
   "sideEffects": ["./dist/style.css"],
   "files": ["dist", "README.md", "LICENSE"],
   "exports": {
