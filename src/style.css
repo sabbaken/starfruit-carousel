@@ -1,0 +1,66 @@
+@layer components {
+/* Starfruit Carousel defaults. Pass Tailwind classes through `classes` to override. */
+.gallery-shell { --screenshot-height: min(42.5vw, 437.5px); position: relative; margin-top: 34px; padding-bottom: 12px; }
+.gallery-rail { display: flex; align-items: start; gap: 24px; width: calc(100% + 2 * var(--starfruit-gutter, 0px)); margin-inline: calc(-1 * var(--starfruit-gutter, 0px)); overflow-x: auto; overflow-y: hidden; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scroll-padding-inline: var(--starfruit-gutter, 0px); scrollbar-width: none; padding: 12px var(--starfruit-gutter, 0px) 24px; cursor: grab; user-select: none; }
+.gallery-rail::-webkit-scrollbar { display: none; }
+.gallery-rail.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.gallery-rail.is-dragging * { cursor: grabbing !important; }
+.gallery-slide { flex: 0 0 auto; min-width: 0; scroll-snap-align: start; }
+.screenshot-button { width: 100%; display: block; border: 0; border-radius: 24px; overflow: hidden; background: white; cursor: inherit !important; }
+.screenshot-image { position: relative; height: var(--screenshot-height); border-radius: inherit; }
+.screenshot-image::after { content: ""; position: absolute; inset: 0; border: 1px solid rgb(35 53 43 / 9%); border-radius: inherit; pointer-events: none; }
+.screenshot-image img { display: block; width: auto; height: 100%; pointer-events: none; }
+.expand-icon { position: absolute; right: 12px; bottom: 12px; padding: 10px; background: #fffffff0; color: #252622; border-radius: 50%; opacity: 0; }
+.screenshot-button:hover .expand-icon, .screenshot-button:focus-visible .expand-icon { opacity: 1; }
+.gallery-slide figcaption { max-width: calc(100vw - 2 * var(--starfruit-gutter, 0px)); margin-top: 16px; color: #506054; font-size: 15px; line-height: 1.5; }
+.gallery-controls { position: absolute; inset: 12px calc(-1 * var(--starfruit-gutter, 0px)) 62px; padding-inline: 20px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.gallery-arrow { color: #26332c; border: 1px solid #aeb8b1; box-shadow: 0 2px 12px rgb(0 0 0 / 20%); position: relative; z-index: 1; border: 0; border-radius: 50%; background: rgb(224 228 225 / 94%); width: 48px; height: 48px; display: grid; place-items: center; opacity: 0; pointer-events: none; }
+.gallery-shell:hover .gallery-arrow, .gallery-shell:focus-within .gallery-arrow { opacity: 1; pointer-events: auto; }
+.gallery-arrow svg { width: 19px; height: 19px; }
+.gallery-arrow:hover:not(:disabled), .gallery-arrow:focus-visible { background-color: #cbd2cd; color: #26332c; border-color: #98a69c; }
+.gallery-shell:hover .gallery-arrow:disabled, .gallery-shell:focus-within .gallery-arrow:disabled { opacity: .3; pointer-events: none; }
+@media (hover: none) {
+ .gallery-arrow { opacity: 1; pointer-events: auto; }
+ .gallery-arrow:disabled { opacity: .3; pointer-events: none; }
+}
+.screenshot-backdrop { position: fixed; inset: 0; z-index: 50; background: rgb(5 7 6 / 82%); }
+.screenshot-viewer { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 44px 76px 16px; color: white; outline: none; overflow-y: auto; }
+.viewer-figure { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; min-width: 0; margin: 0; }
+.viewer-stage { display: grid; place-items: center; width: 100%; height: calc(100dvh - 132px); }
+.viewer-image { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 132px); object-fit: contain; }
+.viewer-caption { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; width: 100%; min-height: 56px; color: #fff; font-size: 15px; line-height: 1.6; }
+.viewer-count { flex-shrink: 0; color: #b6bdb8; font-variant-numeric: tabular-nums; }
+.viewer-control { position: fixed; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #ffffff10; color: white; }
+.viewer-control:hover { background: #ffffff26; border-color: #ffffff80; }
+.viewer-control:focus-visible { outline-color: white; }
+.viewer-close { top: 20px; right: 20px; }
+.viewer-previous { left: 20px; top: calc(50% - 24px); }
+.viewer-next { right: 20px; top: calc(50% - 24px); }
+@media (max-width: 600px) {
+ .screenshot-viewer { padding: 64px 8px 80px; }
+ .viewer-stage { height: calc(100dvh - 220px); }
+ .viewer-image { max-height: calc(100dvh - 220px); }
+ .viewer-caption { gap: 6px; padding-inline: 4px; }
+ .viewer-control { width: 44px; height: 44px; }
+ .viewer-close { top: 16px; right: 12px; }
+ .viewer-previous, .viewer-next { top: auto; bottom: 24px; }
+ .viewer-previous { left: 12px; }
+ .viewer-next { right: 12px; }
+}
+
+.starfruit-carousel :is(button, figure) { font: inherit; }
+.starfruit-carousel figure { margin: 0; }
+.screenshot-viewer figure { margin: 0; }
+.screenshot-viewer .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.gallery-arrow:disabled { opacity: .3; }
+@media (max-width: 600px) {
+.gallery-shell { --screenshot-height: 46.25vw; }
+.gallery-rail { gap: 16px; }
+.gallery-slide figcaption { font-size: 15px; }
+.screenshot-button { border-radius: 18px; }
+.gallery-arrow { width: 36px; height: 36px; }
+.gallery-controls { padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .gallery-rail { scroll-behavior: auto; } }
+
+}

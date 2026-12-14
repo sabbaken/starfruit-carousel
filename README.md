@@ -1,0 +1,67 @@
+# Starfruit Carousel
+
+A screenshot carousel for React with mouse drag, keyboard navigation, and a full-screen viewer. It includes a Next.js entry that uses `next/image`. Styles ship as a separate CSS file; Tailwind is optional.
+
+## Install
+
+```sh
+npm install starfruit-carousel
+```
+
+## React
+
+```tsx
+import { StarfruitCarousel } from "starfruit-carousel";
+import "starfruit-carousel/style.css";
+
+<StarfruitCarousel
+  name="My project"
+  images={[
+    { src: "/screenshots/home.png", caption: "Home screen", width: 1600, height: 1000 },
+    { src: "/screenshots/settings.png", caption: "Settings", width: 1600, height: 1000 },
+  ]}
+/>
+```
+
+## Next.js
+
+Import `NextStarfruitCarousel` from `starfruit-carousel/next` to render images through `next/image`. The standard entry uses native `<img>`, so projects without Next.js do not need it installed. Import the CSS once in your app layout or global stylesheet.
+
+```tsx
+import { NextStarfruitCarousel } from "starfruit-carousel/next";
+import "starfruit-carousel/style.css";
+
+<NextStarfruitCarousel name="My project" images={screenshots} />
+```
+
+The Next.js entry is a Client Component. Pass serializable image data from a Server Component. For remote images, configure `images.remotePatterns` in your Next.js app.
+
+## Customize
+
+`className` applies to the root. `classes` accepts Tailwind or CSS class names for `root`, `rail`, `slide`, `trigger`, `image`, `caption`, `expandIcon`, `controls`, `arrow`, `backdrop`, `viewer`, `viewerImage`, `viewerCaption`, `viewerCount`, and `viewerControl`.
+
+```tsx
+<StarfruitCarousel
+  name="My project"
+  images={screenshots}
+  classes={{ trigger: "rounded-lg border border-neutral-300", caption: "text-sm italic", arrow: "bg-neutral-200" }}
+  showCaptions={false}
+  showViewerCaptions={true}
+  style={{ "--starfruit-gutter": "24px", "--screenshot-height": "360px" } as React.CSSProperties}
+/>
+```
+
+`showCaptions` hides captions below slides, while `showViewerCaptions` controls captions in the full-screen viewer. `--starfruit-gutter` extends the rail beyond the component's content area; it defaults to `0px`. `--screenshot-height` controls thumbnail height.
+
+If you use another image component, pass `renderImage` to the standard entry. It receives `src`, `alt`, `width`, `height`, `sizes`, `className`, and `loading`.
+
+## Publish
+
+```sh
+npm install
+npm run build
+npm pack --dry-run
+npm publish --access public
+```
+
+This folder is an independent repository. Add your own Git remote before pushing. Check that the package name is available on npm before publishing.
