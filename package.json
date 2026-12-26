@@ -12,6 +12,7 @@
   "homepage": "https://github.com/sabbaken/starfruit-carousel#readme",
   "license": "MIT",
   "type": "module",
+  "packageManager": "pnpm@12.31.0",
   "publishConfig": {
     "access": "public"
   },
@@ -36,7 +37,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json && cp src/style.css dist/style.css",
-    "prepack": "npm run build"
+    "prepack": "pnpm run build"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

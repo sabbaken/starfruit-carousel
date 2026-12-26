@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
@@ -21,7 +22,8 @@ jobs:
           package-manager-cache: false
       - name: Check release tag
         run: node -e "const version = require('./package.json').version; if (process.env.GITHUB_REF_NAME !== 'v' + version) { console.error('Tag must be v' + version); process.exit(1); }"
-      - run: npm ci
-      - run: npm run build
-      - run: npm pack --dry-run
-      - run: npm publish
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      - run: pnpm pack --out package.tgz
+      # npm uploads the tarball: Trusted Publishing is set up for the npm CLI.
+      - run: npm publish ./package.tgz
