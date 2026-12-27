@@ -1,6 +1,6 @@
 {
   "name": "starfruit-carousel",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "description": "A customizable screenshot carousel with an image viewer for React and Next.js",
   "repository": {
     "type": "git",
